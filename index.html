@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Panel For Three</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{background:linear-gradient(135deg,#0e1621,#17212b);color:white;font-family:sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0}
+.box{background:#1f2937;padding:30px;border-radius:15px;width:350px;box-shadow:0 0 20px #5288c1}
+h1{text-align:center;color:#5288c1}
+input,select,button{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:none;background:#374151;color:white;font-size:15px}
+button{background:#5288c1;font-weight:bold;cursor:pointer}
+button:hover{background:#3b82f6}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>👑 Panel For Three</h1>
+<p style="text-align:center">Activa tu Kirito-Bot</p>
+
+<input id="link" placeholder="🔗 Link del grupo">
+<select id="dias">
+<option value="7">⚡ 7 días - S/5</option>
+<option value="15">🔥 15 días - S/10</option>
+<option value="30">💎 30 días - S/15</option>
+</select>
+
+<p style="text-align:center">Yape/Plin: <b>999</b></p>
+<button onclick="pedir()">Enviar Pedido</button>
+<p id="r" style="text-align:center"></p>
+</div>
+
+<script>
+async function pedir(){
+r.innerText = '⏳ Enviando...'
+let res = await fetch('/api/pedir',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({link: link.value, dias: dias.value})})
+let data = await res.json()
+r.innerText = data.msg
+}
+</script>
+</body></html>
